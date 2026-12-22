@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #070b10;
+  --bg-subtle: #0c121a;
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --accent-cyan: #22d3ee;
+  --accent-cyan-hover: #67e8f9;
+  --rule-subtle: rgba(148, 163, 184, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    caret-color: var(--accent-cyan);
+    -webkit-tap-highlight-color: rgba(34, 211, 238, 0.18);
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(
+      ellipse 70% 42% at 15% -6%,
+      rgba(34, 211, 238, 0.11),
+      transparent 68%
+    );
+    background-repeat: no-repeat;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Bricolage Grotesque', 'IBM Plex Sans', sans-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button, a {
+    touch-action: manipulation;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+  }
+}
+
+/* Intentional restrained hero reveal */
+@keyframes heroReveal {
+  from {
+    opacity: 0.01;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-hero {
+  animation: heroReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-hero {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .status-dot {
+    animation: none;
+  }
+}
+
+/* Live indicator pulse */
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.status-dot {
+  animation: statusPulse 2.4s ease-in-out infinite;
+}
+
+/* Themed scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0891b2;
+}
